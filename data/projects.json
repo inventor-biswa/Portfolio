@@ -1,0 +1,64 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "Ambulance Fleet Management System",
+      "description": "Real-time IoT infrastructure supporting 2000+ ambulances with GPS tracking, fleet management, and health monitoring. Implemented TLS/CA certificate-based security achieving 99.9% uptime.",
+      "image": "assets/images/ambulance-fleet.svg",
+      "tags": ["ESP32", "AWS IoT", "MQTT", "GPS"],
+      "categories": ["healthcare", "fleet", "cloud"],
+      "link": "",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "Hospital Ward Mesh Network",
+      "description": "Internet-independent mesh networking solution for hospital ward monitoring. Enables reliable device communication even in network-constrained environments using ESP-NOW protocol.",
+      "image": "assets/images/mesh-network.svg",
+      "tags": ["ESP32", "Mesh Network", "BLE"],
+      "categories": ["healthcare", "embedded"],
+      "link": "",
+      "featured": true
+    },
+    {
+      "id": 3,
+      "title": "Low-Latency MQTT Edge Gateway",
+      "description": "Socket-based MCU communication layer achieving 40% latency reduction. Optimized Mosquitto broker configuration for high-concurrency fleet data handling.",
+      "image": "assets/images/mqtt-gateway.svg",
+      "tags": ["MQTT", "Socket", "Mosquitto", "EC2"],
+      "categories": ["cloud", "embedded"],
+      "link": "",
+      "featured": true
+    },
+    {
+      "id": 4,
+      "title": "Low-Power Patient Monitor",
+      "description": "Battery-powered patient monitoring device with 60% extended battery life through MCU sleep modes, watchdog timers, and optimized data transmission cycles.",
+      "image": "assets/images/patient-monitor.svg",
+      "tags": ["STM32", "Low Power", "BLE"],
+      "categories": ["healthcare", "embedded"],
+      "link": "",
+      "featured": false
+    },
+    {
+      "id": 5,
+      "title": "Secure Device Provisioning System",
+      "description": "Automated TLS certificate provisioning for IoT devices at scale. Reduced security vulnerabilities by 95% with CA management and secure boot implementation.",
+      "image": "assets/images/secure-provision.svg",
+      "tags": ["TLS/SSL", "AWS IoT", "Security"],
+      "categories": ["cloud", "embedded"],
+      "link": "",
+      "featured": false
+    },
+    {
+      "id": 6,
+      "title": "Smart Agriculture Sensor Hub",
+      "description": "Multi-sensor IoT hub for soil moisture, temperature, and humidity monitoring. Integrated with Blynk and Node-RED for farmer-friendly dashboards.",
+      "image": "assets/images/agri-sensor.svg",
+      "tags": ["ESP32", "Node-RED", "Blynk", "Sensors"],
+      "categories": ["embedded", "cloud"],
+      "link": "",
+      "featured": false
+    }
+  ]
+}

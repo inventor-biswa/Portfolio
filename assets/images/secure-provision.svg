@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" fill="none">
+  <rect width="400" height="225" fill="#12121a"/>
+  <rect x="30" y="30" width="340" height="165" rx="8" fill="#1a1a2e" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.3"/>
+  <!-- Lock/Shield icon -->
+  <path d="M200 50 L240 70 L240 110 C240 140 200 160 200 160 C200 160 160 140 160 110 L160 70 Z" fill="#00d4ff" fill-opacity="0.1" stroke="#00d4ff" stroke-width="2"/>
+  <rect x="185" y="95" width="30" height="25" rx="3" fill="#1a1a2e" stroke="#00d4ff" stroke-width="2"/>
+  <circle cx="200" cy="105" r="5" fill="#00d4ff"/>
+  <line x1="200" y1="110" x2="200" y2="115" stroke="#00d4ff" stroke-width="2"/>
+  <path d="M185 95 L185 85 C185 75 215 75 215 85 L215 95" stroke="#00d4ff" stroke-width="2" fill="none"/>
+  <!-- TLS label -->
+  <text x="200" y="145" text-anchor="middle" fill="#00d4ff" font-family="Fira Code, monospace" font-size="11">TLS/SSL</text>
+  <text x="200" y="180" text-anchor="middle" fill="#606070" font-family="Inter, sans-serif" font-size="12">Secure Provisioning</text>
+</svg>

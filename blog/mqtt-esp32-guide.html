@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A beginner's guide to setting up secure MQTT communication between ESP32 and cloud brokers.">
+    <title>Getting Started with MQTT on ESP32 | Biswajeet Mishra</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .blog-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .blog-content h2 {
+            margin-top: var(--space-2xl);
+            margin-bottom: var(--space-md);
+        }
+
+        .blog-content p {
+            margin-bottom: var(--space-md);
+            color: var(--text-secondary);
+        }
+
+        .blog-content ul,
+        .blog-content ol {
+            margin-bottom: var(--space-md);
+            padding-left: var(--space-xl);
+            color: var(--text-secondary);
+        }
+
+        .blog-content li {
+            margin-bottom: var(--space-sm);
+            list-style: disc;
+        }
+
+        .blog-content ol li {
+            list-style: decimal;
+        }
+
+        .blog-header {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .blog-meta-info {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-lg);
+            margin-top: var(--space-md);
+            color: var(--text-muted);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-xl);
+            color: var(--text-secondary);
+        }
+
+        .back-link:hover {
+            color: var(--accent-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">BM</span>
+                <span>Biswajeet</span>
+            </a>
+
+            <nav class="nav" id="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../about.html" class="nav-link">About</a>
+                <a href="../projects.html" class="nav-link">Projects</a>
+                <a href="../blog.html" class="nav-link active">Blog</a>
+                <a href="../index.html#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main style="padding-top: calc(var(--header-height) + var(--space-3xl));">
+        <article class="container blog-content">
+            <a href="../blog.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Blog
+            </a>
+
+            <header class="blog-header">
+                <span class="tag">Tutorial</span>
+                <h1 style="margin-top: var(--space-md);">Getting Started with MQTT on ESP32</h1>
+                <div class="blog-meta-info">
+                    <span><i class="far fa-calendar"></i> January 15, 2026</span>
+                    <span><i class="far fa-clock"></i> 8 min read</span>
+                </div>
+            </header>
+
+            <p style="font-size: var(--text-lg); color: var(--text-primary) !important;">
+                MQTT (Message Queuing Telemetry Transport) is the de-facto standard for IoT communication.
+                In this guide, I'll walk you through setting up secure MQTT communication on an ESP32,
+                based on my experience deploying 2000+ devices in production.
+            </p>
+
+            <h2>Why MQTT for IoT?</h2>
+            <p>
+                MQTT is a lightweight publish-subscribe protocol designed for constrained devices and
+                unreliable networks. Here's why it's perfect for IoT:
+            </p>
+            <ul>
+                <li><strong>Lightweight:</strong> Minimal packet overhead (as low as 2 bytes)</li>
+                <li><strong>Reliable:</strong> Three QoS levels for message delivery guarantees</li>
+                <li><strong>Scalable:</strong> Broker handles routing, devices stay simple</li>
+                <li><strong>Bi-directional:</strong> Devices can both publish and subscribe</li>
+            </ul>
+
+            <h2>Prerequisites</h2>
+            <ol>
+                <li>ESP32 development board</li>
+                <li>Arduino IDE with ESP32 board support</li>
+                <li>MQTT broker (Mosquitto, AWS IoT, or HiveMQ)</li>
+                <li>PubSubClient library</li>
+            </ol>
+
+            <h2>Basic MQTT Connection</h2>
+            <p>Let's start with a simple non-secure connection to understand the basics:</p>
+
+            <pre><code>#include &lt;WiFi.h&gt;
+#include &lt;PubSubClient.h&gt;
+
+const char* ssid = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
+const char* mqtt_server = "broker.hivemq.com";
+
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin(ssid, password);
+  
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  
+  client.setServer(mqtt_server, 1883);
+  client.setCallback(callback);
+}
+
+void callback(char* topic, byte* payload, unsigned int length) {
+  Serial.print("Message received: ");
+  for (int i = 0; i &lt; length; i++) {
+    Serial.print((char)payload[i]);
+  }
+  Serial.println();
+}
+
+void reconnect() {
+  while (!client.connected()) {
+    if (client.connect("ESP32Client")) {
+      client.subscribe("test/topic");
+    } else {
+      delay(5000);
+    }
+  }
+}
+
+void loop() {
+  if (!client.connected()) {
+    reconnect();
+  }
+  client.loop();
+  
+  // Publish every 5 seconds
+  static unsigned long lastMsg = 0;
+  if (millis() - lastMsg > 5000) {
+    lastMsg = millis();
+    client.publish("test/data", "Hello from ESP32!");
+  }
+}</code></pre>
+
+            <h2>Adding TLS Security</h2>
+            <p>
+                For production deployments, <strong>never use unencrypted MQTT</strong>. Here's how to
+                add TLS with certificate validation:
+            </p>
+
+            <pre><code>#include &lt;WiFiClientSecure.h&gt;
+
+// Root CA certificate (get from your broker)
+const char* root_ca = R"EOF(
+-----BEGIN CERTIFICATE-----
+MIIDrzCCApegAwIBAgIQCDvgVpBCRrGhdWrJWZHHSj...
+-----END CERTIFICATE-----
+)EOF";
+
+WiFiClientSecure espClient;
+PubSubClient client(espClient);
+
+void setup() {
+  // ... WiFi setup ...
+  
+  espClient.setCACert(root_ca);
+  client.setServer(mqtt_server, 8883); // TLS port
+}</code></pre>
+
+            <h2>Best Practices</h2>
+            <ul>
+                <li>Use unique client IDs (device MAC address works well)</li>
+                <li>Implement exponential backoff for reconnection</li>
+                <li>Choose appropriate QoS level (QoS 1 for most IoT use cases)</li>
+                <li>Keep payloads small and use JSON for structured data</li>
+                <li>Implement Last Will and Testament for device status</li>
+            </ul>
+
+            <h2>Conclusion</h2>
+            <p>
+                MQTT provides a robust foundation for IoT communication. Start with the basics,
+                then add security layers as you move towards production. In my next post, I'll
+                cover advanced topics like message queuing and broker optimization.
+            </p>
+
+            <div class="tags" style="margin-top: var(--space-2xl);">
+                <span class="tag">ESP32</span>
+                <span class="tag">MQTT</span>
+                <span class="tag">IoT</span>
+                <span class="tag">Tutorial</span>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: var(--space-3xl);">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <p>&copy; 2026 Biswajeet Mishra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

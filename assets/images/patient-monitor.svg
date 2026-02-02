@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" fill="none">
+  <rect width="400" height="225" fill="#12121a"/>
+  <rect x="30" y="30" width="340" height="165" rx="8" fill="#1a1a2e" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.3"/>
+  <!-- Monitor device -->
+  <rect x="160" y="55" width="80" height="60" rx="6" fill="#00d4ff" fill-opacity="0.15" stroke="#00d4ff" stroke-width="2"/>
+  <!-- Heart rate line -->
+  <polyline points="170,85 180,85 185,70 190,100 195,85 220,85 225,75 230,95 235,85" stroke="#dc2626" stroke-width="2" fill="none"/>
+  <!-- Battery indicator -->
+  <rect x="175" y="130" width="50" height="25" rx="3" fill="#1a1a2e" stroke="#00d4ff" stroke-width="1.5"/>
+  <rect x="225" y="137" width="4" height="11" rx="1" fill="#00d4ff"/>
+  <rect x="178" y="133" width="35" height="19" rx="2" fill="#00d4ff" fill-opacity="0.4"/>
+  <text x="200" y="147" text-anchor="middle" fill="#00d4ff" font-family="Fira Code, monospace" font-size="10">60%+</text>
+  <text x="200" y="180" text-anchor="middle" fill="#606070" font-family="Inter, sans-serif" font-size="12">Patient Monitor</text>
+</svg>

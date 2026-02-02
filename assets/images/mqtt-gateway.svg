@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" fill="none">
+  <rect width="400" height="225" fill="#12121a"/>
+  <rect x="30" y="30" width="340" height="165" rx="8" fill="#1a1a2e" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.3"/>
+  <!-- Server/Gateway icon -->
+  <rect x="165" y="55" width="70" height="50" rx="4" fill="#00d4ff" fill-opacity="0.15" stroke="#00d4ff" stroke-width="2"/>
+  <circle cx="180" cy="72" r="4" fill="#00d4ff"/>
+  <circle cx="195" cy="72" r="4" fill="#00d4ff"/>
+  <circle cx="210" cy="72" r="4" fill="#00d4ff"/>
+  <line x1="172" y1="90" x2="228" y2="90" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.5"/>
+  <!-- Data flow arrows -->
+  <path d="M200 110 L200 130" stroke="#00d4ff" stroke-width="2"/>
+  <path d="M195 125 L200 132 L205 125" stroke="#00d4ff" stroke-width="2" fill="none"/>
+  <path d="M200 145 L200 165" stroke="#00d4ff" stroke-width="2"/>
+  <path d="M195 160 L200 167 L205 160" stroke="#00d4ff" stroke-width="2" fill="none"/>
+  <!-- Latency indicator -->
+  <text x="240" y="140" fill="#00d4ff" font-family="Fira Code, monospace" font-size="12">40%↓</text>
+  <text x="200" y="190" text-anchor="middle" fill="#606070" font-family="Inter, sans-serif" font-size="12">MQTT Gateway</text>
+</svg>

@@ -1,0 +1,82 @@
+{
+    "posts": [
+        {
+            "id": 1,
+            "title": "Getting Started with MQTT on ESP32",
+            "excerpt": "A beginner's guide to setting up secure MQTT communication between ESP32 and a cloud broker. Covers TLS certificates, QoS levels, and best practices.",
+            "category": "Tutorial",
+            "date": "2026-01-15",
+            "link": "blog/mqtt-esp32-guide.html",
+            "tags": [
+                "ESP32",
+                "MQTT",
+                "Tutorial"
+            ]
+        },
+        {
+            "id": 2,
+            "title": "Optimizing Battery Life in IoT Devices",
+            "excerpt": "Lessons learned from achieving 60% battery life improvement in field devices. Deep dive into sleep modes, wake sources, and power-efficient communication.",
+            "category": "Embedded",
+            "date": "2026-01-08",
+            "link": "blog/battery-optimization.html",
+            "tags": [
+                "Low Power",
+                "Embedded",
+                "ESP32"
+            ]
+        },
+        {
+            "id": 3,
+            "title": "AWS IoT Core vs Self-Hosted Mosquitto",
+            "excerpt": "Comparing managed vs self-hosted MQTT solutions for fleet management. Cost analysis, scalability considerations, and when to choose each approach.",
+            "category": "Cloud",
+            "date": "2025-12-20",
+            "link": "blog/aws-vs-mosquitto.html",
+            "tags": [
+                "AWS",
+                "MQTT",
+                "Cloud"
+            ]
+        },
+        {
+            "id": 4,
+            "title": "Building Mesh Networks with ESP-NOW",
+            "excerpt": "How we built an internet-independent mesh network for hospital wards. Protocol design, range optimization, and reliability patterns.",
+            "category": "IoT",
+            "date": "2025-12-05",
+            "link": "blog/esp-now-mesh.html",
+            "tags": [
+                "ESP-NOW",
+                "Mesh",
+                "ESP32"
+            ]
+        },
+        {
+            "id": 5,
+            "title": "Securing IoT Devices with TLS Certificates",
+            "excerpt": "Step-by-step guide to implementing TLS/CA certificate authentication for ESP32 devices. Covers certificate generation, provisioning, and rotation.",
+            "category": "Tutorial",
+            "date": "2025-11-18",
+            "link": "blog/tls-iot-security.html",
+            "tags": [
+                "Security",
+                "TLS",
+                "Tutorial"
+            ]
+        },
+        {
+            "id": 6,
+            "title": "Lessons from Scaling to 2000+ Devices",
+            "excerpt": "Real-world challenges and solutions from scaling IoT infrastructure. Broker optimization, connection pooling, and monitoring at scale.",
+            "category": "IoT",
+            "date": "2025-11-02",
+            "link": "blog/scaling-iot.html",
+            "tags": [
+                "IoT",
+                "Scaling",
+                "Cloud"
+            ]
+        }
+    ]
+}

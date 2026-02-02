@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learning blog by Biswajeet Mishra - IoT tutorials, embedded systems tips, and cloud architecture insights.">
+    <title>Blog | Biswajeet Mishra</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">BM</span>
+                <span>Biswajeet</span>
+            </a>
+
+            <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="blog.html" class="nav-link active">Blog</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main style="padding-top: calc(var(--header-height) + var(--space-3xl));">
+        <!-- Page Header -->
+        <section class="container">
+            <div class="section-header">
+                <h1>Learning <span class="text-gradient">Blog</span></h1>
+                <p>Sharing insights, tutorials, and lessons from my IoT journey</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-buttons" id="categoryFilter">
+                <button class="filter-btn active" data-category="all">All Posts</button>
+                <button class="filter-btn" data-category="embedded">Embedded</button>
+                <button class="filter-btn" data-category="iot">IoT</button>
+                <button class="filter-btn" data-category="cloud">Cloud</button>
+                <button class="filter-btn" data-category="tutorial">Tutorials</button>
+            </div>
+        </section>
+
+        <!-- Blog Grid -->
+        <section class="section" style="padding-top: 0;">
+            <div class="container">
+                <div class="blog-grid" id="blogGrid">
+                    <!-- Blog posts loaded from JSON -->
+                </div>
+
+                <div id="noPosts" style="text-align: center; padding: var(--space-3xl); display: none;">
+                    <p class="text-muted">No posts found for this category.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">BM</span>
+                        <span>Biswajeet Mishra</span>
+                    </a>
+                    <p>Full-Stack IoT Engineer building connected solutions.</p>
+                </div>
+
+                <div>
+                    <h5 class="footer-title">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="about.html">About</a>
+                        <a href="projects.html">Projects</a>
+                        <a href="blog.html">Blog</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="footer-title">Connect</h5>
+                    <div class="social-links">
+                        <a href="https://github.com/biswa7979" target="_blank" class="social-link"><i
+                                class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/biswajeet-mishra-0005141ba/" target="_blank"
+                            class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Biswajeet Mishra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
